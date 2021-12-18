@@ -1,4 +1,4 @@
-Quatrack的谱面使用纯文本描述，能打字就能写！后缀默认为qmp(Quatrack map)
+Quatrack的谱面使用纯文本描述，能打字就能写！后缀默认为qbp(Quatrack beatmap)
 
 文件内容由 元数据 和 谱面数据 组成
 
