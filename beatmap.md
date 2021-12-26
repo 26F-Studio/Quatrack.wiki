@@ -13,7 +13,7 @@ $version=1.0
 $mapName=GOODRAGE
 $musicAuth=EBIMAYO
 $mapAuth=MrZ
-$mapDifficulty=LV.?
+$mapDifficulty=?-?
 
 $songFile=goodrage
 $songOffset=-0.14
