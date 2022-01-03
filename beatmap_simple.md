@@ -7,6 +7,7 @@ $mapAuth=MrZ
 $mapDifficulty=?-?
 
 $songFile=goodrage
+$songImage=goodrage.jpg
 $songOffset=-0.14
 $tracks=4
 $freeSpeed=true
