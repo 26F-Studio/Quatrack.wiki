@@ -1,17 +1,17 @@
 # **元数据**
-```
-$version=1.0
-$mapName=GOODRAGE
-$musicAuth=EBIMAYO
-$mapAuth=MrZ
-$mapDifficulty=?-?
-
-$songFile=goodrage
-$songImage=goodrage.jpg
-$songOffset=-0.14
-$tracks=4
-$freeSpeed=true
-```
+|键||默认值|说明|
+|-|-|:-:|-|
+|`$version`       | 必填 | -    | 谱面版本，现在必须是1.0 |
+|`$mapName`       | 必填 | -    | 曲名 |
+|`$musicAuth`     | 必填 | -    | 音乐作者 |
+|`$mapAuth`       | 必填 | -    | 谱面作者 |
+|`$mapDifficulty` | 必填 | -    | 谱面难度，仅展示用 |
+|`$songFile`      | 必填 | -    | 音乐文件名（不带后缀），必须是ogg |
+|`$songImage`     | 可选 | -    | 背景图完整文件名,不写就没背景 |
+|`$songOffset`    | 可选 | 0    | 音乐播放相对谱面的0时间偏移，不带单位默认ms |
+|`$tracks`        | 可选 | 4    | 谱面使用的轨道数量 |
+|`$realTracks`    | 可选 | 4    | 对玩家来说的实际轨道数量（取最大），有动画用轨就要写这个 |
+|`$freeSpeed`     | 可选 | true | 是否允许玩家使用自己的流速设置 |
 
 # **记号**
 |||

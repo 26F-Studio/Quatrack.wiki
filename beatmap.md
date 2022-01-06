@@ -1,31 +1,47 @@
-# 音符
+# Quatrack谱面格式编辑教程
 
-Quatrack的谱面使用纯文本描述，能打字就能写！后缀默认为qbp(Quatrack beatmap)
+Quatrack的谱面使用纯文本描述，会打字就能写！后缀默认为qbp(Quatrack beatmap)
 
-文件内容由 元数据 和 谱面数据 组成
+文件内容由 [`元数据`](#元数据) 和 [`谱面数据`](#谱面数据) 组成
 
 # 元数据
 
 元数据就是除了谱面本体以外的杂七杂八小东西，比如歌曲名 难度 曲师 谱师什么的
 写在文件开头若干行，目前总共有这些，复制一下改就行
+
+## 必需的元数据列表：
 ```
 $version=1.0
-$mapName=GOODRAGE
-$musicAuth=EBIMAYO
-$mapAuth=MrZ
-$mapDifficulty=?-?
+$mapName=
+$musicAuth=
+$mapAuth=
+$mapDifficulty=
+$songFile=
+```
 
-$songFile=goodrage
-$songImage=goodrage.jpg
-$songOffset=-0.14
+## 可选的元数据列表，根据情况选用：
+```
+$songImage=1.jpg
+$songOffset=25ms
 $tracks=4
+$realTracks=4
 $freeSpeed=true
 ```
-相信你基本看得懂，不具体翻译了，只需要知道：
-1. songOffset是歌曲的偏移量，用于谱面和歌曲的同步
-1. tracks是轨道的数量，目前一个谱面的轨道数必须固定
-1. freeSpeed是自由谱面流速的开关，默认设为true，应用玩家设置的流速，关闭后就完全由谱师决定了
-1. 其他的都是文本信息，你爱写啥写啥，会在该显示的地方直接显示
+
+## 详细的元数据列表
+|键||默认值|说明|
+|-|-|:-:|-|
+|`$version`       | 必填 | -    | 谱面版本，现在必须是1.0 |
+|`$mapName`       | 必填 | -    | 曲名 |
+|`$musicAuth`     | 必填 | -    | 音乐作者 |
+|`$mapAuth`       | 必填 | -    | 谱面作者 |
+|`$mapDifficulty` | 必填 | -    | 谱面难度，仅展示用 |
+|`$songFile`      | 必填 | -    | 音乐文件名（不带后缀），必须是ogg |
+|`$songImage`     | 可选 | -    | 背景图完整文件名,不写就没背景 |
+|`$songOffset`    | 可选 | 0    | 音乐播放相对谱面的0时间偏移，不带单位默认ms |
+|`$tracks`        | 可选 | 4    | 谱面使用的轨道数量 |
+|`$realTracks`    | 可选 | 4    | 对玩家来说的实际轨道数量（取最大），有动画用轨就要写这个 |
+|`$freeSpeed`     | 可选 | true | 是否允许玩家使用自己的流速设置 |
 
 # 音符
 
