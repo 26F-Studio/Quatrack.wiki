@@ -38,7 +38,7 @@ $freeSpeed=true
 |`$musicAuth`     | 必填 | -      | 音乐作者 |
 |`$mapAuth`       | 必填 | -      | 谱面作者 |
 |`$mapDifficulty` | 必填 | -      | 谱面难度，仅展示用 |
-|`$songFile`      | 必填 | -      | 音乐文件名（不带后缀），必须是 `.ogg` |
+|`$songFile`      | 必填 | -      | 音乐文件名（带后缀），只支持wav/mp3/ogg（应该） |
 |`$songImage`     | 可选 | -      | 背景图完整文件名,不写就没背景 |
 |`$songOffset`    | 可选 | 0      | 音乐播放相对谱面的0时间偏移，不带单位默认 `ms` |
 |`$tracks`        | 可选 | 4      | 谱面使用的轨道数量 |
