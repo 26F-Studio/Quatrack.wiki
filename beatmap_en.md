@@ -382,270 +382,269 @@ Set accuracy score. You need to provide 5 percentage scores for the 5 judgement 
 
 This can also be set half way across the song, but also not recommended.
 
-# 轨道动画（轨道参数控制）~~发挥你的想象力，然后被玩家狠狠地打~~
+# Track animation (track parameter) ~~Get imaginative, and get beaten up by the players~~
 
-## p position （位置）
+## `p` / `position` 
 
 ```
 [1]p,-100,0
 ```
-将一号轨道向左移动100距离
+Move track 1 left by 100 units.
 
-首先是`p`，代表移动轨道，`[1]`代表1号轨，`p`代表操作是“移动”，后面是x和y方向移动的距离（x朝右，y朝下，原点是屏幕中心，默认屏幕范围是-640～640，-360～360）
+We start with `p` for moving a track. `[1]` is for track 1, `p` for the command type of moving, and then the x and y offset to move by. (positive x is to the right, positive y is downwards. The origin is the center of the screen. By default, the screen spans -640 to 640 on the x axis, and -360 to 360 on the y-axis.) (translator's note: i.e. as if the screen was 1280x720.)
 
 ```
 [1]position,,-100
 ```
-将一号轨道向上移动100距离
+Move track 1 upwards by 100 units.
 
-移动命令可以不写x或者y，默认0
+You can leave out the x or the y in a move command, which gets defaulted to 0.
 
-本节标题里的`p`后面的`position`是同义写法，完整单词也许好记一些，写长的也可以用
+Both `p` and `position` can be used. Maybe the full words is easier to memorize, and you can use either.
 
 ```
 [1]P,0
 ```
-将一号轨道移动到x=0，y为初始高度的位置
+Move track 1 to x=0 and y=where it starts off by default.
 
-大写P代表直接设定绝对位置，不是“移动”，不写默认“初始位置”，也就是开始时的位置（之后会允许改，方便一些）
+UPPERCASE `P` means "set absolute direction" instead "move". If you don't provide a value, it defaults to "starting position", i.e. where the tracks are when it started. (In the future this might be changed for ease of use)
 
-## r rotate （旋转）
+## `r` / `rotate`
 
 ```
 [1]r,60
 ```
-顺时针旋转60度（绕底部中心），唯一的参数是顺时针旋转多少度（负的就是逆时针啦），不写默认…报错，你有问题
+Rotate clockwise 60 degrees around the center of the bottom. The parameter is how many degrees to rotate clockwise (and if you provide negative, it's counter-clockwise). Leaving it out defaults to ... an error (why would you not give an angle to rotate by)
 
 ```
 [1]R,60
 ```
-同样，`R`（`r`的大写版本）表示直接指向某个角度，不写参数就是回归原位朝上
+Similarly, an uppercase `R` means "set to a certain angle", leaving black means point back up
 
-## s scale（缩放）
+## `s` / `scale`
 
 ```
 [1]s,1.5,1
 ```
-水平拉伸1.5倍，竖直方向1倍（不变）
+Stretch horizontally by x1.5, and vertically by x1 (i.e. unchanged)
 
-`s`代表缩放轨道，两个参数不写都默认0（不变），单位是“一个轨道”（也就是默认尺寸为1）
+`s` for scaling the track. Leaving out the parameters defaults to 0 (unchanged). The unit is "one track" (i.e. the default size is 1).
 
 ```
 [1]S,1.5,1
 ```
-直接设置两个方向的缩放，不写默认1
+Directly set the scale ratio. Defaults to 1
 
-## d dropspeed（下落速度）
+## `d` / `dropspeed` (note falling speed)
 
 ```
 [1]d,100
 ```
-下落速度增加100，默认初始是1000，参数必须写
+Increase falling speed by 100. Parameter is mandatory. The initial value is 1000.
 
 ```
 [1]D,100
 ```
-设置下落速度为100，不写默认恢复初始
+Set falling speed to 100. Default to restore initial value.
 
-## t transparent（透明度）
+## `t` / `transparent` (transparency)
+(translator's note: idk if it's *transparency* or *opacity*. i.e. idk if 100% is fully visible or fully hidden.)
 
 ```
 [1]t,-50
 ```
-透明度减小50%，参数必须写
+Reduce transparency by 50%. Parameter mandatory.
 
 ```
 [1]T,30
 ```
-设置透明度为30%，不写默认恢复初始
+Set transparency to 30%. Default to restore initial value.
 
-## a available （可用性）
+## `a` / `available` (availability)
 
 ```
 [1]a
 ```
-反转可用性，无参数
+Toggle availability. No parameters.
 
 ```
 [1]A,false
 ```
-把轨道可用性设为`false`（不可用），不写默认`true`（可用）
+Set availability to `false` (disabled). Defaults to `true` (enabled).
 
-## c color （颜色）
+## `c` / `color`
 
 ```
 [1]C,FF0000
 ```
-把轨道的颜色设为红色，不写默认`E6E6E6`（不瞎眼白）
+Set track color to red. Defaults to `E6E6E6` (a white that isn't too bright and blinding).
 
 ```
 [1]c,800000
 ```
-把轨道的颜色的红色通道增加80（也是十六进制）（草，真的有用吗，反正我为了大小写命令都有就顺便做了）
+Increase red channel of the track color by hexadecimal 80. (MrZ: Is it actually useful? I just did it for the sake of having a pair of upper/lowercase commands)
 
-颜色码前面可以加负号，比如`-FF0000`代表清除红色通道
+You can add a negative sign before the color code
 
-## n name（名称透明度, Name Alpha）
+## `n` / `name` (alpha of track name)
 
 ```
 [1]N,100
 ```
-把轨道名称显示的透明度改为100%，不写默认0%（隐藏名称）
+Set track name display opacity (alpha) to 100%. Defaults to 0% (hides the name).
 
-## l side（轨道侧线绘制模式, Side Line）
+## `l` / `side` ("side line" rendering mode)
 
 ```
 [1]L,hide
 ```
-把轨道侧线的显示模式改为`hide`（隐藏）只剩底下一截判定线，不写默认`normal`（正常）
+Set rendering mode of the "side line" of the track to `hide` (i.e. only show the judgement line). Defaults to `normal`.
 
-其他参数：`hard`（不再淡出 直接两根实心线），`double`（两边对称延伸 没功能只是方便做特效），`harddouble`（前两个模式合起来）
+Other possible parameters are `hard` (solid-colored line, no gradient), `double` (extends line symmetrically to both sides; no functionality but makes animations easier), or `harddouble` (both `hard` and `double` at the same time).
 
-*因为是在几个模式里切换，故此命令只有大写L的set模式！*
+*Because it switches between a few set modes, this only has an UPPERCASE variant.*
 
-## b baseline（判定线可见性）
+## `b` / `baseline` (visibility of judgement line)
 
-跟可用性a命令语法完全一样，只是功能改成开关显示轨道底部的判定线
+Same syntax as `a`, but toggles judgement line display
 
-## 批量操作轨道
+## Adjusting multiple tracks at once
 
 ```
 [1,2,3]s,2
 ```
-将1、2、3号轨同时水平方向拉伸到两倍大！
+Scale horizontally to x2 for tracks 1, 2, and 3.
 
-需要同时操作多个轨道的时候这样就可以方便很多
+If you need to manipulate multiple tracks, this makes it easier.
 
 ```
 [A]s,2
 ```
-将所有轨道水平方向拉伸到两倍大
+Scale horizontally to x2 for ALL tracks.
 
-`A`代表所有的轨道，`L`和`R`分别代表左右轨道（奇数k不包含正中间）
+`A` for all tracks, `L` and `R` for left and right tracks respectively. (For odd-number tracks, the middle track is not included by either.)
 
 ```
 [A]P
 [A]R
 [A]S
 ```
-将所有轨道移回原位，转至朝上，缩放改回1！
+Reset all tracks' position, rotation, and scale.
 
 ```
 [A]P;[A]R;[A]S
 ```
-为了方便，用之前的分号把他们写在同一行里
+You can also use semicolon to put commands on a single line.
 
 ```
 OOOO;[A]r,360
 ```
-一个四押的同时触发一个动画，所有轨道旋转360度！
+A four-note-at-the-same-time, while also triggering an animation at the same time.
 
-动画命令太多影响观察，推荐都建议这样排成一行，这样音符就不会被拆开了，方便阅读
+Having too many animation commands makes the beatmap hard to read. It's recommended to put animations in the same line as the notes like this, so that the notes are not separated apart.
 
-# 高级动画曲线
+# Animation curves
 
-以下列出使用不同动画曲线的“将1号轨道顺时针旋转90度”：
+Here are examples for "rotate track 1 by 90 degrees" with different animation curves:
 
 ```
 [1]<S>R,90
 ```
-瞬间完成，没有动画效果
+No animation, it instantly snaps to the destination
 
 ```
 [1]<L,2>R,90
 ```
-在2拍的时间内线性完成动画
+Animate linearly (i.e. at a constant speed) over two beats.
 
-时间单位支持`ms`,`s`,`beat`,`bar`，不写默认`beat`
+Time units support `ms`, `s`, `beat` and `bar`, defaults to `beat`.
 
 ```
 [1]<T,1>R,90
 ```
-在1拍的时间内以`曲线y=-cos(x)的[0,π]段`靠近目标位置
+Animate, using the [0, pi] part of curve `y=-cos(x)`, over 1 beat.
 
-时间单位支持`ms`,`s`,`beat`,`bar`，不写默认`beat`
+Time units support `ms`, `s`, `beat` and `bar`, defaults to `beat`.
 
 ```
 [1]<E,2.6>R,90
 ```
-指数靠近目标位置，数字越大越快，凭感觉写一个试试效果就行（
+Exponentially approach the destination. The larger the number, the faster the approach. Just type in a value by feeling and test it out
 
 ```
 [1]<P,1,2>R,90
 ```
-在1拍的时间内以`曲线y=x^2的[0,1]段`靠近目标位置
+Animate, using the [0,1] part of `y=x^2`, over 1 beat.
 
-时间单位同\<L>
+Time units support `ms`, `s`, `beat` and `bar`, defaults to `beat`.
 
-指数要求绝对值大于1，1相当于线性，2是平滑启动。负数含义特殊，比如-2就是跟2平滑启动的相反的平滑停止（1和2之间以及超过2的效果不太好描述，自己试）
+The exponent has to have an absolute value of >1. An exponent of 1 ex linear. An exponent of 2 is a smooth start (ease in). Negative numbers have a special meaning; -2 is like a smooth stop (ease out), opposite of 2. (it's hard to describe what it's like between 1 and 2, or above 2. Try it yourself)
 
-    全部曲线：
-    瞬间：`<S>`
-    线性：`<L,持续时间>`
-    指数衰减（缓减速）：`<E,衰减速度>`
-    幂（缓加速）：`<P,持续时间,指数>`
-    正弦（两头缓动）：`<T,持续时间>`
+> Summary of all curves:<br />
+> instant: `<S>`<br />
+> linear: `<L, duration>`<br />
+> exponential approach: `<E, decay speed>`<br />
+> power (ease in): `<P, duration, exponent>`<br />
+> sine (ease in and out): `<T, duration>`<br />
 
-不写高级动画默认就是 `<E,12>`（）
+**If you do not specify an animation curve, it defaults to `<E,12>`, a fast approach that is somewhat natural.**
 
-**不写高级动画曲线默认就是`<E,12>`（指数衰减，衰减速度为 12），一个比较自然的快速靠近**
+## Note animation (note parameters)
 
-## 音符动画（音符参数控制）
+While tracks is easy to adjust on the fly, notes are too numerous and is difficult to directly adjust within the notes syntax. Thus, we're making it like this: after you set the command, all notes after this point on this track will apply this animation.
 
-轨道可以随着时间很容易动态调整，但是音符太多了而且没法在时间轴上指定，所以这里使用“执行命令后这条轨道上出现的音符都会附加此动画”的设计
-
-## C （音符颜色, Note Color）
+## `C` (note Color)
 
 ```
 (1)C,FF0000
 ```
-将一号轨道上的音符颜色设为红色，不写默认`E6E6E6`（不瞎眼白）
+Set track 1 notes to red. Defaults to `E6E6E6` (not-blinding white).
 
 ```
 (1)C,FF0000,FFFFFF
 ```
-一号轨道上的音符“由红到白”
+Make track 1 notes animate "from red to white".
 
-具体地说，所有音符都是提前2.6秒生成，此时初始为红色，然后随着时间逐渐变色，碰到线的时候完全变白
+More precisely speaking, all notes spawn 2.6 seconds in advance; the notes will spawn red, change color over time, and become completely white when it touches the judgement line.
 
 ```
 (1)C,FF0000,FF0000,FF0000,FFFFFF
 ```
-一号轨道上的音符“前3/4的时间为红色，最后1/4的时间逐渐变白”
+Make track 1 notes "stay red for the first 3/4 of its lifetime, and animate to white in the last 1/4". (translator's note: ... I think it's actually 2/3 and 1/3?)
 
-## T （音符透明度, Note Transparent）
+## `T` (note transparency)
 
 ```
 (1)T,50
 ```
-将一号轨道上的音符的不透明度设为50%，不写默认80%
+Make track 1 notes' transparency 50%. Defaults to 80%.
 
 ```
 (1)T,100,100,100,0
 ```
-同颜色，一号轨道上的音符“前3/4的时间完全可见，最后1/4的时间逐渐消失”
+Make track 1 notes "fully visible for the first 3/4 time, and gradually disappear during the last 1/4". (translator's note: same as above, I think it's 2/3 1/3)
 
-## X/Y （音符X/Y偏移, Note X/Y Offset）
+## `X` / `Y` (note X/Y offset)
 
 ```
 (1)X,-10,10,-10,10,0
 ```
-同样，一号轨道上的音符“左右摇晃着下落直到碰到判定线”
+Make track 1 notes "sway left and right until it touches the judgement line"
 
 ```
 (1)Y,-10,10,-10,10,0
 ```
-同样，一号轨道上的音符“上下抽搐着下落直到碰到判定线”
+Make track 1 notes "squiggle up and down until it touches the judgement line"
 
-## 注意事项
+## Note on note animations
 
-所有这些音符动画的持续时间段都是：
+Timing of all note animations are like this:
 
-从音符出现（打击提前2.6秒，暂时不能改）到音符打击的瞬间
+from note spawns (2.6 seconds ahead, can't change in current version) until it's supposed to be hit
 
-掉到判定线以后的位置就持续为最后一个值
+After the note passes the judgement line, it will stay with the last value
 
-ctrl+alt+1/2/3/4/5可以调节谱面播放速度，方便调试动画或者校准偏移什么的
+`Ctrl+Alt+1/2/3/4/5` can adjust beatmap playback speed, which is useful for debugging animations or song offset.
 
 # Command-style syntax
 
@@ -668,16 +667,16 @@ The table below provides equivalent commands for symbols introduced before.
 | - | /set_judge:30ms,50ms,80ms,120ms,160ms            | Set judgement window size (radius) from highest to lowest, unit can be `ms`(default) or `s` |
 | - | /set_acc_points:101,100,75,0,-100                | Set accuracy score percentage from highest to lowest, highest has to be >=100 |
 
-轨道动画和音符动画的命令式写法：
+For track and note animations, the command-style syntax are as following:
 
-`/set_track:要调整的轨道id;<动画模式,参数1,参数2,...>操作名,参数1,参数2,...`
+`/set_track:track_id;<animation_curve,param_1,param_2,...>operation,param_1,param_2,...`
 
-`/set_note:该id轨道的音符在这条命令后的属性;操作名,参数1,参数2,...`
+`/set_note:track_id;operation,param_1,param_2,...`
 
-# 结束语
+# Closing remarks
 
-你已经学会Quatrack所有的谱面语法了！
+You have learned all the syntax there are for Quatrack beatmap!
 
-以后还会添加各种各样有趣的新音符/动画命令，有什么需要都可以提！
+There will be more note types and animation commands in the future, and you can drop feature requests if you have ideas!
 
-请持续关注本游戏哟！
+Please keep supporting this game!
