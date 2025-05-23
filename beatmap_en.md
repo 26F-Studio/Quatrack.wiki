@@ -424,16 +424,16 @@ Similarly, an uppercase `R` means "set to a certain angle", leaving black means 
 ## `s` / `scale`
 
 ```
-[1]s,1.5,1
+[1]s,0.5,0
 ```
-Stretch horizontally by x1.5, and vertically by x1 (i.e. unchanged)
+Increase horizontal stretch by x0.5, and vertically unchanged
 
 `s` for scaling the track. Leaving out the parameters defaults to 0 (unchanged). The unit is "one track" (i.e. the default size is 1).
 
 ```
 [1]S,1.5,1
 ```
-Directly set the scale ratio. Defaults to 1
+Directly set the scale ratio. Defaults to 1 (back to default size)
 
 ## `d` / `dropspeed` (note falling speed)
 
@@ -511,14 +511,14 @@ Same syntax as `a`, but toggles judgement line display
 ## Adjusting multiple tracks at once
 
 ```
-[1,2,3]s,2
+[1,2,3]S,2
 ```
 Scale horizontally to x2 for tracks 1, 2, and 3.
 
 If you need to manipulate multiple tracks, this makes it easier.
 
 ```
-[A]s,2
+[A]S,2
 ```
 Scale horizontally to x2 for ALL tracks.
 
